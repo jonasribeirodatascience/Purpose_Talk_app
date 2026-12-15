@@ -12271,6 +12271,30 @@ var ExternalLink = createLucideIcon("external-link", [
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
+var EyeOff = createLucideIcon("eye-off", [
+	["path", {
+		d: "M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49",
+		key: "ct8e1f"
+	}],
+	["path", {
+		d: "M14.084 14.158a3 3 0 0 1-4.242-4.242",
+		key: "151rxh"
+	}],
+	["path", {
+		d: "M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143",
+		key: "13bj9a"
+	}],
+	["path", {
+		d: "m2 2 20 20",
+		key: "1ooewy"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
 var Eye = createLucideIcon("eye", [["path", {
 	d: "M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0",
 	key: "1nclc0"
@@ -12502,6 +12526,26 @@ var Lock = createLucideIcon("lock", [["rect", {
 	d: "M7 11V7a5 5 0 0 1 10 0v4",
 	key: "fwvmzm"
 }]]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var LogIn = createLucideIcon("log-in", [
+	["path", {
+		d: "m10 17 5-5-5-5",
+		key: "1bsop3"
+	}],
+	["path", {
+		d: "M15 12H3",
+		key: "6jk70r"
+	}],
+	["path", {
+		d: "M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4",
+		key: "u53s6r"
+	}]
+]);
 /**
 * @license lucide-react v0.546.0 - ISC
 *
@@ -12741,6 +12785,16 @@ var PhoneOff = createLucideIcon("phone-off", [
 		key: "10hv5p"
 	}]
 ]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var Phone = createLucideIcon("phone", [["path", {
+	d: "M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384",
+	key: "9njp5v"
+}]]);
 /**
 * @license lucide-react v0.546.0 - ISC
 *
@@ -13317,6 +13371,53 @@ var Trophy = createLucideIcon("trophy", [
 		key: "tex48p"
 	}]
 ]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var UserPlus = createLucideIcon("user-plus", [
+	["path", {
+		d: "M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2",
+		key: "1yyitq"
+	}],
+	["circle", {
+		cx: "9",
+		cy: "7",
+		r: "4",
+		key: "nufk8"
+	}],
+	["line", {
+		x1: "19",
+		x2: "19",
+		y1: "8",
+		y2: "14",
+		key: "1bvyxn"
+	}],
+	["line", {
+		x1: "22",
+		x2: "16",
+		y1: "11",
+		y2: "11",
+		key: "1shjgl"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var User$1 = createLucideIcon("user", [["path", {
+	d: "M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2",
+	key: "975kel"
+}], ["circle", {
+	cx: "12",
+	cy: "7",
+	r: "4",
+	key: "17ys0d"
+}]]);
 /**
 * @license lucide-react v0.546.0 - ISC
 *
@@ -18712,6 +18813,15 @@ async function linkEmailPassword(auth, request) {
 async function signInWithPassword(auth, request) {
 	return _performSignInRequest(auth, "POST", "/v1/accounts:signInWithPassword", _addTidIfNecessary(auth, request));
 }
+async function sendOobCode(auth, request) {
+	return _performApiRequest(auth, "POST", "/v1/accounts:sendOobCode", _addTidIfNecessary(auth, request));
+}
+async function sendEmailVerification$1(auth, request) {
+	return sendOobCode(auth, request);
+}
+async function sendPasswordResetEmail$1(auth, request) {
+	return sendOobCode(auth, request);
+}
 /**
 * @license
 * Copyright 2020 Google LLC
@@ -19859,6 +19969,9 @@ TwitterAuthProvider.PROVIDER_ID = "twitter.com";
 * See the License for the specific language governing permissions and
 * limitations under the License.
 */
+async function signUp(auth, request) {
+	return _performSignInRequest(auth, "POST", "/v1/accounts:signUp", _addTidIfNecessary(auth, request));
+}
 /**
 * @license
 * Copyright 2020 Google LLC
@@ -20057,21 +20170,22 @@ async function _signInWithCredential(auth, credential, bypassAuthState = false) 
 	return userCredential;
 }
 /**
-* @license
-* Copyright 2020 Google LLC
+* Asynchronously signs in with the given credentials.
 *
-* Licensed under the Apache License, Version 2.0 (the "License");
-* you may not use this file except in compliance with the License.
-* You may obtain a copy of the License at
+* @remarks
+* An {@link AuthProvider} can be used to generate the credential.
 *
-*   http://www.apache.org/licenses/LICENSE-2.0
+* This method is not supported by {@link Auth} instances created with a
+* {@link @firebase/app#FirebaseServerApp}.
 *
-* Unless required by applicable law or agreed to in writing, software
-* distributed under the License is distributed on an "AS IS" BASIS,
-* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-* See the License for the specific language governing permissions and
-* limitations under the License.
+* @param auth - The {@link Auth} instance.
+* @param credential - The auth credential.
+*
+* @public
 */
+async function signInWithCredential(auth, credential) {
+	return _signInWithCredential(_castAuth(auth), credential);
+}
 /**
 * @license
 * Copyright 2020 Google LLC
@@ -20136,6 +20250,169 @@ async function _signInWithCredential(auth, credential, bypassAuthState = false) 
 * See the License for the specific language governing permissions and
 * limitations under the License.
 */
+function _setActionCodeSettingsOnRequest(auth, request, actionCodeSettings) {
+	_assert(actionCodeSettings.url?.length > 0, auth, "invalid-continue-uri");
+	_assert(typeof actionCodeSettings.dynamicLinkDomain === "undefined" || actionCodeSettings.dynamicLinkDomain.length > 0, auth, "invalid-dynamic-link-domain");
+	_assert(typeof actionCodeSettings.linkDomain === "undefined" || actionCodeSettings.linkDomain.length > 0, auth, "invalid-hosting-link-domain");
+	request.continueUrl = actionCodeSettings.url;
+	request.dynamicLinkDomain = actionCodeSettings.dynamicLinkDomain;
+	request.linkDomain = actionCodeSettings.linkDomain;
+	request.canHandleCodeInApp = actionCodeSettings.handleCodeInApp;
+	if (actionCodeSettings.iOS) {
+		_assert(actionCodeSettings.iOS.bundleId.length > 0, auth, "missing-ios-bundle-id");
+		request.iOSBundleId = actionCodeSettings.iOS.bundleId;
+	}
+	if (actionCodeSettings.android) {
+		_assert(actionCodeSettings.android.packageName.length > 0, auth, "missing-android-pkg-name");
+		request.androidInstallApp = actionCodeSettings.android.installApp;
+		request.androidMinimumVersionCode = actionCodeSettings.android.minimumVersion;
+		request.androidPackageName = actionCodeSettings.android.packageName;
+	}
+}
+/**
+* @license
+* Copyright 2020 Google LLC
+*
+* Licensed under the Apache License, Version 2.0 (the "License");
+* you may not use this file except in compliance with the License.
+* You may obtain a copy of the License at
+*
+*   http://www.apache.org/licenses/LICENSE-2.0
+*
+* Unless required by applicable law or agreed to in writing, software
+* distributed under the License is distributed on an "AS IS" BASIS,
+* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+* See the License for the specific language governing permissions and
+* limitations under the License.
+*/
+/**
+* Updates the password policy cached in the {@link Auth} instance if a policy is already
+* cached for the project or tenant.
+*
+* @remarks
+* We only fetch the password policy if the password did not meet policy requirements and
+* there is an existing policy cached. A developer must call validatePassword at least
+* once for the cache to be automatically updated.
+*
+* @param auth - The {@link Auth} instance.
+*
+* @private
+*/
+async function recachePasswordPolicy(auth) {
+	const authInternal = _castAuth(auth);
+	if (authInternal._getPasswordPolicyInternal()) await authInternal._updatePasswordPolicy();
+}
+/**
+* Sends a password reset email to the given email address. This method does not throw an error when
+* there's no user account with the given email address and
+* {@link https://cloud.google.com/identity-platform/docs/admin/email-enumeration-protection | Email Enumeration Protection}
+* is enabled.
+*
+* @remarks
+* To complete the password reset, call {@link confirmPasswordReset} with the code supplied in
+* the email sent to the user, along with the new password specified by the user.
+*
+* @example
+* ```javascript
+* const actionCodeSettings = {
+*   url: 'https://www.example.com/?email=user@example.com',
+*   iOS: {
+*      bundleId: 'com.example.ios'
+*   },
+*   android: {
+*     packageName: 'com.example.android',
+*     installApp: true,
+*     minimumVersion: '12'
+*   },
+*   handleCodeInApp: true
+* };
+* await sendPasswordResetEmail(auth, 'user@example.com', actionCodeSettings);
+* // Obtain code from user.
+* await confirmPasswordReset('user@example.com', code);
+* ```
+*
+* @param auth - The {@link Auth} instance.
+* @param email - The user's email address.
+* @param actionCodeSettings - The {@link ActionCodeSettings}.
+*
+* @public
+*/
+async function sendPasswordResetEmail(auth, email, actionCodeSettings) {
+	const authInternal = _castAuth(auth);
+	const request = {
+		requestType: "PASSWORD_RESET",
+		email,
+		clientType: "CLIENT_TYPE_WEB"
+	};
+	if (actionCodeSettings) _setActionCodeSettingsOnRequest(authInternal, request, actionCodeSettings);
+	await handleRecaptchaFlow(authInternal, request, "getOobCode", sendPasswordResetEmail$1, "EMAIL_PASSWORD_PROVIDER");
+}
+/**
+* Creates a new user account associated with the specified email address and password.
+*
+* @remarks
+* On successful creation of the user account, this user will also be signed in to your application.
+*
+* User account creation can fail if the account already exists or the password is invalid.
+*
+* This method is not supported on {@link Auth} instances created with a
+* {@link @firebase/app#FirebaseServerApp}.
+*
+* Note: The email address acts as a unique identifier for the user and enables an email-based
+* password reset. This function will create a new user account and set the initial user password.
+*
+* @param auth - The {@link Auth} instance.
+* @param email - The user's email address.
+* @param password - The user's chosen password.
+*
+* @public
+*/
+async function createUserWithEmailAndPassword(auth, email, password) {
+	if (_isFirebaseServerApp(auth.app)) return Promise.reject(_serverAppCurrentUserOperationNotSupportedError(auth));
+	const authInternal = _castAuth(auth);
+	const response = await handleRecaptchaFlow(authInternal, {
+		returnSecureToken: true,
+		email,
+		password,
+		clientType: "CLIENT_TYPE_WEB"
+	}, "signUpPassword", signUp, "EMAIL_PASSWORD_PROVIDER").catch((error) => {
+		if (error.code === `auth/password-does-not-meet-requirements`) recachePasswordPolicy(auth);
+		throw error;
+	});
+	const userCredential = await UserCredentialImpl._fromIdTokenResponse(authInternal, "signIn", response);
+	await authInternal._updateCurrentUser(userCredential.user);
+	return userCredential;
+}
+/**
+* Asynchronously signs in using an email and password.
+*
+* @remarks
+* Fails with an error if the email address and password do not match. When
+* {@link https://cloud.google.com/identity-platform/docs/admin/email-enumeration-protection | Email Enumeration Protection}
+* is enabled, this method fails with "auth/invalid-credential" in case of an invalid
+* email/password.
+*
+* This method is not supported on {@link Auth} instances created with a
+* {@link @firebase/app#FirebaseServerApp}.
+*
+* Note: The user's password is NOT the password used to access the user's email account. The
+* email address serves as a unique identifier for the user, and the password is used to access
+* the user's account in your Firebase project. See also: {@link createUserWithEmailAndPassword}.
+*
+*
+* @param auth - The {@link Auth} instance.
+* @param email - The users email address.
+* @param password - The users password.
+*
+* @public
+*/
+function signInWithEmailAndPassword(auth, email, password) {
+	if (_isFirebaseServerApp(auth.app)) return Promise.reject(_serverAppCurrentUserOperationNotSupportedError(auth));
+	return signInWithCredential(getModularInstance(auth), EmailAuthProvider.credential(email, password)).catch(async (error) => {
+		if (error.code === `auth/password-does-not-meet-requirements`) recachePasswordPolicy(auth);
+		throw error;
+	});
+}
 /**
 * @license
 * Copyright 2020 Google LLC
@@ -20185,21 +20462,45 @@ async function _signInWithCredential(auth, credential, bypassAuthState = false) 
 * limitations under the License.
 */
 /**
-* @license
-* Copyright 2020 Google LLC
+* Sends a verification email to a user.
 *
-* Licensed under the Apache License, Version 2.0 (the "License");
-* you may not use this file except in compliance with the License.
-* You may obtain a copy of the License at
+* @remarks
+* The verification process is completed by calling {@link applyActionCode}.
 *
-*   http://www.apache.org/licenses/LICENSE-2.0
+* @example
+* ```javascript
+* const actionCodeSettings = {
+*   url: 'https://www.example.com/?email=user@example.com',
+*   iOS: {
+*      bundleId: 'com.example.ios'
+*   },
+*   android: {
+*     packageName: 'com.example.android',
+*     installApp: true,
+*     minimumVersion: '12'
+*   },
+*   handleCodeInApp: true
+* };
+* await sendEmailVerification(user, actionCodeSettings);
+* // Obtain code from the user.
+* await applyActionCode(auth, code);
+* ```
 *
-* Unless required by applicable law or agreed to in writing, software
-* distributed under the License is distributed on an "AS IS" BASIS,
-* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-* See the License for the specific language governing permissions and
-* limitations under the License.
+* @param user - The user.
+* @param actionCodeSettings - The {@link ActionCodeSettings}.
+*
+* @public
 */
+async function sendEmailVerification(user, actionCodeSettings) {
+	const userInternal = getModularInstance(user);
+	const request = {
+		requestType: "VERIFY_EMAIL",
+		idToken: await user.getIdToken()
+	};
+	if (actionCodeSettings) _setActionCodeSettingsOnRequest(userInternal.auth, request, actionCodeSettings);
+	const { email } = await sendEmailVerification$1(userInternal.auth, request);
+	if (email !== user.email) await user.reload();
+}
 /**
 * @license
 * Copyright 2020 Google LLC
@@ -20216,6 +20517,53 @@ async function _signInWithCredential(auth, credential, bypassAuthState = false) 
 * See the License for the specific language governing permissions and
 * limitations under the License.
 */
+async function updateProfile$1(auth, request) {
+	return _performApiRequest(auth, "POST", "/v1/accounts:update", request);
+}
+/**
+* @license
+* Copyright 2020 Google LLC
+*
+* Licensed under the Apache License, Version 2.0 (the "License");
+* you may not use this file except in compliance with the License.
+* You may obtain a copy of the License at
+*
+*   http://www.apache.org/licenses/LICENSE-2.0
+*
+* Unless required by applicable law or agreed to in writing, software
+* distributed under the License is distributed on an "AS IS" BASIS,
+* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+* See the License for the specific language governing permissions and
+* limitations under the License.
+*/
+/**
+* Updates a user's profile data.
+*
+* @param user - The user.
+* @param profile - The profile's `displayName` and `photoURL` to update.
+*
+* @public
+*/
+async function updateProfile(user, profile) {
+	const { displayName, photoURL: photoUrl } = profile;
+	if (displayName === void 0 && photoUrl === void 0) return;
+	const userInternal = getModularInstance(user);
+	const profileRequest = {
+		idToken: await userInternal.getIdToken(),
+		displayName,
+		photoUrl,
+		returnSecureToken: true
+	};
+	const response = await _logoutIfInvalidated(userInternal, updateProfile$1(userInternal.auth, profileRequest));
+	userInternal.displayName = response.displayName || null;
+	userInternal.photoURL = response.photoUrl || null;
+	const passwordProvider = userInternal.providerData.find(({ providerId }) => providerId === "password");
+	if (passwordProvider) {
+		passwordProvider.displayName = userInternal.displayName;
+		passwordProvider.photoURL = userInternal.photoURL;
+	}
+	await userInternal._updateTokensIfNecessary(response);
+}
 /**
 * @license
 * Copyright 2019 Google LLC
@@ -50481,13 +50829,33 @@ var import_jsx_runtime = (/* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = require_react_jsx_runtime_production();
 })))();
 var FirebaseContext = (0, import_react.createContext)(void 0);
+function mapFirebaseAuthError(error, fallback) {
+	switch (typeof error === "object" && error !== null && "code" in error ? String(error.code) : "") {
+		case "auth/popup-closed-by-user": return "Login cancelado antes da conclusão.";
+		case "auth/popup-blocked": return "O pop-up de login foi bloqueado pelo navegador. Libere os pop-ups e tente novamente.";
+		case "auth/email-already-in-use": return "Este e-mail já possui cadastro. Use a aba \"Entrar\" ou recupere sua senha.";
+		case "auth/invalid-email": return "Informe um endereço de e-mail válido.";
+		case "auth/weak-password": return "A senha precisa ter pelo menos 6 caracteres.";
+		case "auth/invalid-credential":
+		case "auth/wrong-password":
+		case "auth/user-not-found": return "E-mail ou senha incorretos. Confira seus dados e tente novamente.";
+		case "auth/too-many-requests": return "Muitas tentativas seguidas. Aguarde alguns instantes e tente novamente.";
+		case "auth/user-disabled": return "Esta conta foi desativada. Entre em contato com o suporte.";
+		case "auth/operation-not-allowed": return "O provedor E-mail/Senha ainda não foi habilitado no Firebase Console (Authentication → Sign-in method → E-mail/senha).";
+		case "auth/network-request-failed": return "Falha de conexão. Verifique sua internet e tente novamente.";
+		default: return fallback;
+	}
+}
 var FirebaseProvider = ({ children }) => {
 	const [user, setUser] = (0, import_react.useState)(null);
 	const [authReady, setAuthReady] = (0, import_react.useState)(false);
 	const [isSigningIn, setIsSigningIn] = (0, import_react.useState)(false);
 	const [authError, setAuthError] = (0, import_react.useState)(null);
+	const suppressAuthObserverRef = (0, import_react.useRef)(false);
+	const pendingRegistrationRef = (0, import_react.useRef)(null);
 	(0, import_react.useEffect)(() => {
 		const unsubscribe = onAuthStateChanged(auth, (firebaseUser) => {
+			if (suppressAuthObserverRef.current) return;
 			setUser(firebaseUser);
 			setAuthReady(true);
 		});
@@ -50499,21 +50867,121 @@ var FirebaseProvider = ({ children }) => {
 		try {
 			return (await signInWithPopup(auth, googleProvider)).user;
 		} catch (error) {
-			const code = typeof error === "object" && error !== null && "code" in error ? String(error.code) : "";
-			if (code === "auth/popup-closed-by-user") setAuthError("Login cancelado antes da conclusão.");
-			else if (code === "auth/popup-blocked") setAuthError("O pop-up de login foi bloqueado pelo navegador. Libere os pop-ups e tente novamente.");
-			else setAuthError("Não foi possível conectar com o Google. Tente novamente em instantes.");
+			setAuthError(mapFirebaseAuthError(error, "Não foi possível conectar com o Google. Tente novamente em instantes."));
 			return null;
 		} finally {
 			setIsSigningIn(false);
 		}
 	};
+	const signInWithEmail = async (email, password) => {
+		const cleanEmail = email.trim().toLowerCase();
+		if (!cleanEmail || !password) {
+			setAuthError("Informe seu e-mail e sua senha.");
+			return null;
+		}
+		setAuthError(null);
+		setIsSigningIn(true);
+		try {
+			return (await signInWithEmailAndPassword(auth, cleanEmail, password)).user;
+		} catch (error) {
+			setAuthError(mapFirebaseAuthError(error, "Não foi possível entrar com este e-mail. Tente novamente."));
+			return null;
+		} finally {
+			setIsSigningIn(false);
+		}
+	};
+	const signUpWithEmail = async (input) => {
+		const cleanName = input.displayName.trim().replace(/\s+/g, " ").slice(0, 120);
+		const cleanEmail = input.email.trim().toLowerCase();
+		const cleanPhone = (input.phone || "").trim().slice(0, 24);
+		const password = input.password;
+		if (cleanName.length < 2) {
+			setAuthError("Informe seu nome completo (mínimo 2 caracteres).");
+			return null;
+		}
+		if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) {
+			setAuthError("Informe um endereço de e-mail válido.");
+			return null;
+		}
+		if (password.length < 6) {
+			setAuthError("A senha deve ter pelo menos 6 caracteres.");
+			return null;
+		}
+		setAuthError(null);
+		setIsSigningIn(true);
+		suppressAuthObserverRef.current = true;
+		try {
+			const credential = await createUserWithEmailAndPassword(auth, cleanEmail, password);
+			try {
+				await updateProfile(credential.user, { displayName: cleanName });
+			} catch (profileErr) {
+				console.warn("Aviso ao atualizar displayName do perfil:", profileErr);
+			}
+			if (input.userLevel && typeof window !== "undefined") localStorage.setItem("faith_tech_level", input.userLevel);
+			pendingRegistrationRef.current = {
+				uid: credential.user.uid,
+				displayName: cleanName,
+				email: cleanEmail,
+				phone: cleanPhone || void 0,
+				userLevel: input.userLevel
+			};
+			sendEmailVerification(credential.user).catch(() => {});
+			suppressAuthObserverRef.current = false;
+			setUser(auth.currentUser || credential.user);
+			setAuthReady(true);
+			return auth.currentUser || credential.user;
+		} catch (error) {
+			suppressAuthObserverRef.current = false;
+			setAuthError(mapFirebaseAuthError(error, "Não foi possível concluir seu cadastro. Tente novamente."));
+			return null;
+		} finally {
+			suppressAuthObserverRef.current = false;
+			setIsSigningIn(false);
+		}
+	};
+	const sendPasswordReset = async (email) => {
+		const cleanEmail = email.trim().toLowerCase();
+		if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) {
+			setAuthError("Informe o e-mail da sua conta para receber o link de redefinição.");
+			return false;
+		}
+		setAuthError(null);
+		setIsSigningIn(true);
+		try {
+			await sendPasswordResetEmail(auth, cleanEmail);
+			return true;
+		} catch (error) {
+			setAuthError(mapFirebaseAuthError(error, "Não foi possível enviar o e-mail de redefinição de senha."));
+			return false;
+		} finally {
+			setIsSigningIn(false);
+		}
+	};
+	const resendVerificationEmail = async () => {
+		if (!auth.currentUser) return false;
+		try {
+			await sendEmailVerification(auth.currentUser);
+			return true;
+		} catch (error) {
+			setAuthError(mapFirebaseAuthError(error, "Não foi possível reenviar o e-mail de verificação."));
+			return false;
+		}
+	};
+	const consumePendingRegistration = (uid) => {
+		const pending = pendingRegistrationRef.current;
+		if (pending && pending.uid === uid) {
+			pendingRegistrationRef.current = null;
+			return pending;
+		}
+		return null;
+	};
 	const signOutUser = async () => {
 		setAuthError(null);
+		pendingRegistrationRef.current = null;
 		try {
 			await signOut(auth);
 		} catch (error) {
-			console.error("Erro ao sair da conta Google:", error);
+			console.error("Erro ao encerrar a sessão:", error);
 			setAuthError("Não foi possível encerrar a sessão.");
 		}
 	};
@@ -50525,6 +50993,11 @@ var FirebaseProvider = ({ children }) => {
 			authError,
 			clearAuthError: () => setAuthError(null),
 			signInWithGoogle,
+			signInWithEmail,
+			signUpWithEmail,
+			sendPasswordReset,
+			resendVerificationEmail,
+			consumePendingRegistration,
 			signOutUser
 		},
 		children
@@ -51519,7 +51992,7 @@ async function bootstrapUserInFirestore(user, localState, localVocab, localAchie
 	if (!userSnap.exists()) {
 		const initialPayload = {
 			uid,
-			displayName: (user.displayName || "Aluno Purpose Talk").trim().slice(0, 120),
+			displayName: (localState.displayName || user.displayName || "Aluno Purpose Talk").trim().slice(0, 120),
 			userLevel: sanitizeLevel(localState.userLevel),
 			focus: sanitizeFocus(localState.focus),
 			xp: clampInt(localState.xp, 0, 5e4),
@@ -51542,6 +52015,7 @@ async function bootstrapUserInFirestore(user, localState, localVocab, localAchie
 			updatedAt: serverTimestamp()
 		};
 		if (user.photoURL && user.photoURL.startsWith("https://")) privatePayload.photoURL = user.photoURL.slice(0, 500);
+		if (localState.phone && localState.phone.trim()) privatePayload.phone = localState.phone.trim().slice(0, 24);
 		try {
 			await setDoc(privateRef, privatePayload);
 		} catch (error) {
@@ -51592,6 +52066,7 @@ async function bootstrapUserInFirestore(user, localState, localVocab, localAchie
 					updatedAt: serverTimestamp()
 				};
 				if (user.photoURL && user.photoURL.startsWith("https://")) privatePayload.photoURL = user.photoURL.slice(0, 500);
+				if (localState.phone && localState.phone.trim()) privatePayload.phone = localState.phone.trim().slice(0, 24);
 				await setDoc(privateRef, privatePayload);
 			} else {
 				const updatePrivate = {
@@ -51599,6 +52074,7 @@ async function bootstrapUserInFirestore(user, localState, localVocab, localAchie
 					updatedAt: serverTimestamp()
 				};
 				if (user.photoURL && user.photoURL.startsWith("https://")) updatePrivate.photoURL = user.photoURL.slice(0, 500);
+				if (localState.phone && localState.phone.trim()) updatePrivate.phone = localState.phone.trim().slice(0, 24);
 				await updateDoc(privateRef, updatePrivate);
 			}
 		} catch (error) {
@@ -98222,7 +98698,6 @@ var PWAInstallButton = ({ variant = "compact", label = "Instalar App" }) => {
 		})
 	})] });
 };
-var GOOGLE_PLAY_STORE_URL = `https://play.google.com/store/apps/details?id=${encodeURIComponent("app.purposetalk.twa")}`;
 // src/components/SettingsScreen.tsx
 var SettingsScreen = ({ onBack, onNavigateUtilityTab, userLevel, onLevelChange, focus, onFocusChange, xp, streak, unlockedAchievementsCount = 0, isAudioMuted, onToggleAudio, speechRate, onSpeechRateChange, theme, onToggleTheme, paymentMethods, onAddPaymentMethod, onSetDefaultPaymentMethod, onDeletePaymentMethod, subscription, onActivateSubscription, onUpdateSubscription, lgpdAccepted, onOpenLegal, onAcceptLgpd, onExportUserData, dailyActivity, pushPrefs, streakAtRisk, onEnablePush, onUpdateReminderHour, onDisablePush, onSendTestPush, onOpenHelp, onOpenLanding, cookieConsentConfigured = false }) => {
 	const [activeSection, setActiveSection] = (0, import_react.useState)("all");
@@ -98233,7 +98708,8 @@ var SettingsScreen = ({ onBack, onNavigateUtilityTab, userLevel, onLevelChange, 
 	const [isConfirmingCancel, setIsConfirmingCancel] = (0, import_react.useState)(false);
 	const [isCancelingSubscription, setIsCancelingSubscription] = (0, import_react.useState)(false);
 	const [cancelFeedback, setCancelFeedback] = (0, import_react.useState)(null);
-	const { user, authReady, isSigningIn, authError, clearAuthError, signInWithGoogle, signOutUser } = useFirebase();
+	const [verificationSent, setVerificationSent] = (0, import_react.useState)(false);
+	const { user, authReady, isSigningIn, authError, clearAuthError, signInWithGoogle, resendVerificationEmail, signOutUser } = useFirebase();
 	const handleCancelViaMercadoPago = async () => {
 		if (!subscription) return;
 		setIsCancelingSubscription(true);
@@ -98707,12 +99183,23 @@ var SettingsScreen = ({ onBack, onNavigateUtilityTab, userLevel, onLevelChange, 
 												className: "text-xs font-bold text-white",
 												children: user.displayName || user.email
 											}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-												className: "text-[11px] text-emerald-400 flex items-center gap-1 mt-0.5",
-												children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Cloud, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: [
-													"Sincronização na nuvem ativa (",
-													user.email,
-													")"
-												] })]
+												className: "text-[11px] text-emerald-400 flex items-center gap-1 mt-0.5 flex-wrap",
+												children: [
+													/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Cloud, { className: "w-3.5 h-3.5" }),
+													/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: [
+														"Sincronização na nuvem ativa (",
+														user.email,
+														")"
+													] }),
+													!user.emailVerified && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+														type: "button",
+														onClick: async () => {
+															if (await resendVerificationEmail()) setVerificationSent(true);
+														},
+														className: "ml-1 text-[11px] text-amber-300 hover:text-amber-200 underline cursor-pointer",
+														children: verificationSent ? "Link reenviado!" : "Verificar e-mail"
+													})
+												]
 											})] })]
 										}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 											type: "button",
@@ -98944,23 +99431,13 @@ var SettingsScreen = ({ onBack, onNavigateUtilityTab, userLevel, onLevelChange, 
 										className: "flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-800/80",
 										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 											className: "text-xs text-slate-400",
-											children: "Baixe o Purpose Talk no seu celular pela loja oficial ou instale direto pelo navegador:"
-										}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											children: "Instale o Purpose Talk na tela inicial do seu celular ou computador direto pelo navegador:"
+										}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 											className: "flex flex-wrap items-center gap-2.5",
-											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("a", {
-												href: "https://play.google.com/store/apps/details?id=app.purposetalk.twa",
-												target: "_blank",
-												rel: "noopener noreferrer",
-												className: "px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold inline-flex items-center gap-2 transition whitespace-nowrap shrink-0",
-												children: [
-													/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Smartphone, { className: "w-4 h-4 shrink-0" }),
-													/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Baixar no Google Play" }),
-													/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ExternalLink, { className: "w-3.5 h-3.5 shrink-0" })
-												]
-											}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(PWAInstallButton, {
+											children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(PWAInstallButton, {
 												variant: "card",
-												label: "Instalar via Navegador (PWA)"
-											})]
+												label: "Instalar no Dispositivo (PWA)"
+											})
 										})]
 									}),
 									isCreatorAdmin && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
@@ -99054,8 +99531,8 @@ var HELP_CATEGORIES = [
 		label: "Cookies & LGPD"
 	},
 	{
-		id: "pwa_playstore",
-		label: "Celular & Google Play"
+		id: "celular_pwa",
+		label: "Celular & App Web"
 	}
 ];
 var HELP_FAQ_ITEMS = [
@@ -99205,7 +99682,7 @@ var HELP_FAQ_ITEMS = [
 	},
 	{
 		id: "faq-push-streak",
-		category: "pwa_playstore",
+		category: "celular_pwa",
 		question: "Como ativar lembretes diários para não perder minha ofensiva (streak)?",
 		answer: "Em Configurações > Progresso & Lembretes Diários, abra \"Lembretes Push\", escolha seu horário preferido e conceda permissão de notificação ao navegador usando Firebase Cloud Messaging. Se chegar no horário escolhido e você ainda não tiver praticado naquele dia, o app enviará um lembrete gentil.",
 		tags: [
@@ -99218,30 +99695,17 @@ var HELP_FAQ_ITEMS = [
 	},
 	{
 		id: "faq-instalar-pwa",
-		category: "pwa_playstore",
-		question: "Posso instalar o Purpose Talk no celular como aplicativo antes mesmo da loja?",
-		answer: "Sim! O Purpose Talk é um Progressive Web App (PWA) completo. No Android/Chrome, clique em \"Instalar App\" no topo da página ou no menu do navegador (\"Adicionar à tela inicial\"). No iPhone (Safari), toque em Compartilhar e depois em \"Adicionar à Tela de Início\". Ele abre em tela cheia e funciona mesmo offline para revisão.",
+		category: "celular_pwa",
+		question: "Posso instalar o Purpose Talk na tela inicial do celular como aplicativo?",
+		answer: "Sim! O Purpose Talk funciona direto no navegador e pode ser instalado como aplicativo (PWA) sem precisar de loja. No Android/Chrome, clique em \"Instalar no Dispositivo\" em Configurações ou no menu do navegador (\"Adicionar à tela inicial\"). No iPhone (Safari), toque em Compartilhar e depois em \"Adicionar à Tela de Início\". Ele abre em tela cheia e funciona mesmo offline para revisão.",
 		tags: [
 			"instalar",
 			"pwa",
 			"android",
 			"iphone",
 			"ios",
-			"offline"
-		]
-	},
-	{
-		id: "faq-google-play-twa",
-		category: "pwa_playstore",
-		question: "O aplicativo está preparado para publicação na Google Play Store?",
-		answer: "Sim. O projeto já inclui Web App Manifest completo, ícones PNG (192x192, 512x512, maskable e Apple Touch), Service Worker offline, Política de Privacidade/Cookies exigida pelo Google Play e o arquivo .well-known/assetlinks.json para empacotamento em Trusted Web Activity (TWA) via PWABuilder ou Bubblewrap.",
-		tags: [
-			"google play",
-			"play store",
-			"twa",
-			"aab",
-			"pwabuilder",
-			"assetlinks"
+			"offline",
+			"celular"
 		]
 	}
 ];
@@ -99329,28 +99793,18 @@ var MarketingLandingPage = ({ theme, onToggleTheme, onEnterApp, onOpenHelp, onOp
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 							className: "flex items-center gap-2.5 shrink-0",
-							children: [
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-									type: "button",
-									onClick: onToggleTheme,
-									"aria-label": theme === "dark" ? "Alternar para tema claro" : "Alternar para tema escuro",
-									className: "p-2 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-300 hover:text-white transition cursor-pointer shrink-0",
-									children: theme === "dark" ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Sun, { className: "w-4 h-4 text-amber-400" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Moon, { className: "w-4 h-4 text-indigo-400" })
-								}),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("a", {
-									href: GOOGLE_PLAY_STORE_URL,
-									target: "_blank",
-									rel: "noopener noreferrer",
-									className: "hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-800 text-xs font-semibold text-emerald-300 hover:text-emerald-200 transition whitespace-nowrap shrink-0",
-									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Smartphone, { className: "w-3.5 h-3.5 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Google Play" })]
-								}),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-									type: "button",
-									onClick: () => onEnterApp("worship"),
-									className: "px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs sm:text-sm font-bold inline-flex items-center gap-1.5 transition whitespace-nowrap shrink-0 shadow-sm cursor-pointer",
-									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: isAuthenticated ? "Ir para Meu Painel" : "Acessar App" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ArrowRight, { className: "w-3.5 h-3.5 shrink-0" })]
-								})
-							]
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+								type: "button",
+								onClick: onToggleTheme,
+								"aria-label": theme === "dark" ? "Alternar para tema claro" : "Alternar para tema escuro",
+								className: "p-2 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-300 hover:text-white transition cursor-pointer shrink-0",
+								children: theme === "dark" ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Sun, { className: "w-4 h-4 text-amber-400" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Moon, { className: "w-4 h-4 text-indigo-400" })
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+								type: "button",
+								onClick: () => onEnterApp("worship"),
+								className: "px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs sm:text-sm font-bold inline-flex items-center gap-1.5 transition whitespace-nowrap shrink-0 shadow-sm cursor-pointer",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: isAuthenticated ? "Ir para Meu Painel" : "Acessar App" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ArrowRight, { className: "w-3.5 h-3.5 shrink-0" })]
+							})]
 						})
 					]
 				})
@@ -99381,30 +99835,16 @@ var MarketingLandingPage = ({ theme, onToggleTheme, onEnterApp, onOpenHelp, onOp
 									}),
 									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 										className: "flex flex-wrap items-center gap-3 pt-1",
-										children: [
-											/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-												type: "button",
-												onClick: () => onEnterApp("worship"),
-												className: "px-6 py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-extrabold inline-flex items-center gap-2 transition shadow-lg whitespace-nowrap shrink-0 cursor-pointer",
-												children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Começar Agora no App" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ArrowRight, { className: "w-4 h-4" })]
-											}),
-											/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("a", {
-												href: GOOGLE_PLAY_STORE_URL,
-												target: "_blank",
-												rel: "noopener noreferrer",
-												className: "px-5 py-3.5 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/30 border border-emerald-500/40 text-emerald-200 hover:text-white text-sm font-bold inline-flex items-center gap-2 transition whitespace-nowrap shrink-0",
-												children: [
-													/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Smartphone, { className: "w-4 h-4 text-emerald-400 shrink-0" }),
-													/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Baixar no Google Play" }),
-													/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ExternalLink, { className: "w-3.5 h-3.5 shrink-0" })
-												]
-											}),
-											/* @__PURE__ */ (0, import_jsx_runtime.jsx)("a", {
-												href: "#planos",
-												className: "px-5 py-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-200 hover:text-white text-sm font-semibold transition whitespace-nowrap shrink-0",
-												children: "Ver Planos (7 dias grátis)"
-											})
-										]
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+											type: "button",
+											onClick: () => onEnterApp("worship"),
+											className: "px-6 py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-extrabold inline-flex items-center gap-2 transition shadow-lg whitespace-nowrap shrink-0 cursor-pointer",
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Começar Agora no App" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ArrowRight, { className: "w-4 h-4" })]
+										}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("a", {
+											href: "#planos",
+											className: "px-5 py-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-200 hover:text-white text-sm font-semibold transition whitespace-nowrap shrink-0",
+											children: "Ver Planos (7 dias grátis)"
+										})]
 									}),
 									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 										className: "grid grid-cols-3 gap-6 pt-5 border-t border-slate-800/90 max-w-lg",
@@ -99768,29 +100208,15 @@ var MarketingLandingPage = ({ theme, onToggleTheme, onEnterApp, onOpenHelp, onOp
 										})]
 									}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 										className: "flex items-center flex-wrap gap-3 shrink-0",
-										children: [
-											/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("a", {
-												href: GOOGLE_PLAY_STORE_URL,
-												target: "_blank",
-												rel: "noopener noreferrer",
-												className: "px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-bold inline-flex items-center gap-2 transition whitespace-nowrap shrink-0",
-												children: [
-													/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Smartphone, { className: "w-4 h-4 shrink-0" }),
-													/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Baixar no Google Play" }),
-													/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ExternalLink, { className: "w-3.5 h-3.5 shrink-0" })
-												]
-											}),
-											/* @__PURE__ */ (0, import_jsx_runtime.jsx)(PWAInstallButton, {
-												variant: "card",
-												label: "Instalar no Navegador"
-											}),
-											/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-												type: "button",
-												onClick: () => onEnterApp("worship"),
-												className: "px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs sm:text-sm font-extrabold inline-flex items-center gap-2 transition whitespace-nowrap shrink-0 cursor-pointer",
-												children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Entrar no App" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ArrowRight, { className: "w-4 h-4" })]
-											})
-										]
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(PWAInstallButton, {
+											variant: "card",
+											label: "Instalar no Navegador"
+										}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+											type: "button",
+											onClick: () => onEnterApp("worship"),
+											className: "px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs sm:text-sm font-extrabold inline-flex items-center gap-2 transition whitespace-nowrap shrink-0 cursor-pointer",
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Entrar no App" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ArrowRight, { className: "w-4 h-4" })]
+										})]
 									})]
 								})
 							]
@@ -99818,13 +100244,6 @@ var MarketingLandingPage = ({ theme, onToggleTheme, onEnterApp, onOpenHelp, onOp
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 						className: "flex flex-wrap items-center gap-x-5 gap-y-2",
 						children: [
-							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("a", {
-								href: GOOGLE_PLAY_STORE_URL,
-								target: "_blank",
-								rel: "noopener noreferrer",
-								className: "hover:text-white text-emerald-400 transition inline-flex items-center gap-1 whitespace-nowrap font-semibold",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Smartphone, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Google Play Store" })]
-							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 								type: "button",
 								onClick: () => onEnterApp("worship"),
@@ -99857,12 +100276,112 @@ var MarketingLandingPage = ({ theme, onToggleTheme, onEnterApp, onOpenHelp, onOp
 	});
 };
 // src/components/LoginScreen.tsx
+function formatBrPhoneInput(raw) {
+	const digits = raw.replace(/\D/g, "").slice(0, 11);
+	if (digits.length === 0) return "";
+	if (digits.length <= 2) return `(${digits}`;
+	if (digits.length <= 6) return `(${digits.slice(0, 2)}) ${digits.slice(2)}`;
+	if (digits.length <= 10) return `(${digits.slice(0, 2)}) ${digits.slice(2, 6)}-${digits.slice(6)}`;
+	return `(${digits.slice(0, 2)}) ${digits.slice(2, 7)}-${digits.slice(7, 11)}`;
+}
+var LEVEL_OPTIONS = [
+	{
+		id: "beginner",
+		label: "Iniciante",
+		hint: "Acolhimento em PT"
+	},
+	{
+		id: "intermediate",
+		label: "Intermediário",
+		hint: "Prática guiada"
+	},
+	{
+		id: "advanced",
+		label: "Avançado",
+		hint: "Fluência natural"
+	}
+];
 var LoginScreen = ({ theme, onToggleTheme, onOpenLegal, onOpenHelp, onViewLanding }) => {
-	const { signInWithGoogle, isSigningIn, authError, clearAuthError } = useFirebase();
+	const { signInWithGoogle, signInWithEmail, signUpWithEmail, sendPasswordReset, isSigningIn, authError, clearAuthError } = useFirebase();
+	const [mode, setMode] = (0, import_react.useState)("login");
+	const [fullName, setFullName] = (0, import_react.useState)("");
+	const [email, setEmail] = (0, import_react.useState)("");
+	const [phone, setPhone] = (0, import_react.useState)("");
+	const [userLevel, setUserLevel] = (0, import_react.useState)("beginner");
+	const [password, setPassword] = (0, import_react.useState)("");
+	const [confirmPassword, setConfirmPassword] = (0, import_react.useState)("");
+	const [showPassword, setShowPassword] = (0, import_react.useState)(false);
+	const [localError, setLocalError] = (0, import_react.useState)(null);
+	const [resetSentMessage, setResetSentMessage] = (0, import_react.useState)(null);
+	const switchMode = (nextMode) => {
+		setMode(nextMode);
+		setLocalError(null);
+		setResetSentMessage(null);
+		clearAuthError();
+	};
 	const handleGoogleLogin = async () => {
+		setLocalError(null);
+		setResetSentMessage(null);
 		clearAuthError();
 		await signInWithGoogle();
 	};
+	const handleEmailLoginSubmit = async (e) => {
+		e.preventDefault();
+		setLocalError(null);
+		setResetSentMessage(null);
+		clearAuthError();
+		if (!email.trim() || !password) {
+			setLocalError("Informe seu e-mail e sua senha para entrar.");
+			return;
+		}
+		await signInWithEmail(email, password);
+	};
+	const handleSimpleRegisterSubmit = async (e) => {
+		e.preventDefault();
+		setLocalError(null);
+		setResetSentMessage(null);
+		clearAuthError();
+		const cleanName = fullName.trim().replace(/\s+/g, " ");
+		if (cleanName.length < 2) {
+			setLocalError("Informe seu nome completo para criar o cadastro.");
+			return;
+		}
+		if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+			setLocalError("Informe um endereço de e-mail válido.");
+			return;
+		}
+		const phoneDigits = phone.replace(/\D/g, "");
+		if (phoneDigits.length > 0 && (phoneDigits.length < 10 || phoneDigits.length > 11)) {
+			setLocalError("Se informar WhatsApp/telefone, digite DDD + número (10 ou 11 dígitos).");
+			return;
+		}
+		if (password.length < 6) {
+			setLocalError("Crie uma senha com pelo menos 6 caracteres.");
+			return;
+		}
+		if (password !== confirmPassword) {
+			setLocalError("As senhas digitadas não coincidem.");
+			return;
+		}
+		await signUpWithEmail({
+			displayName: cleanName,
+			email,
+			password,
+			phone: phone.trim() || void 0,
+			userLevel
+		});
+	};
+	const handleForgotPassword = async () => {
+		setLocalError(null);
+		setResetSentMessage(null);
+		clearAuthError();
+		if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+			setLocalError("Digite seu e-mail no campo acima e clique novamente em \"Esqueci minha senha\".");
+			return;
+		}
+		if (await sendPasswordReset(email)) setResetSentMessage(`Enviamos um link para redefinir sua senha para ${email.trim().toLowerCase()}. Confira sua caixa de entrada e spam.`);
+	};
+	const displayedError = localError || authError;
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 		className: "min-h-screen bg-slate-950 text-slate-100 flex flex-col justify-between",
 		children: [
@@ -99907,7 +100426,7 @@ var LoginScreen = ({ theme, onToggleTheme, onOpenLegal, onOpenHelp, onViewLandin
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h1", {
 								className: "text-3xl sm:text-4xl font-extrabold text-white tracking-tight leading-[1.1]",
-								children: "Entre para começar sua jornada de inglês com propósito."
+								children: "Entre ou crie seu cadastro para iniciar sua jornada de inglês com propósito."
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 								className: "text-sm sm:text-base text-slate-300 leading-relaxed max-w-xl mx-auto lg:mx-0",
@@ -99961,66 +100480,344 @@ var LoginScreen = ({ theme, onToggleTheme, onOpenLegal, onOpenHelp, onViewLandin
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 						className: "lg:col-span-6",
 						children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "bg-slate-900 border border-slate-800 rounded-2xl p-6 sm:p-8 shadow-2xl space-y-6 max-w-md mx-auto",
+							className: "bg-slate-900 border border-slate-800 rounded-2xl p-6 sm:p-8 shadow-2xl space-y-5 max-w-md mx-auto",
 							children: [
 								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-									className: "space-y-1.5 text-center",
-									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
-										className: "text-xl font-extrabold text-white",
-										children: "Acesse sua conta"
-									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-										className: "text-xs text-slate-400",
-										children: "Entre com um clique usando sua conta Google para continuar de onde parou."
+									className: "grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-slate-950 border border-slate-800",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+										type: "button",
+										onClick: () => switchMode("login"),
+										className: `py-2 px-3 rounded-lg text-xs font-bold inline-flex items-center justify-center gap-1.5 transition cursor-pointer ${mode === "login" ? "bg-indigo-600 text-white shadow" : "text-slate-400 hover:text-white"}`,
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(LogIn, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Entrar" })]
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+										type: "button",
+										onClick: () => switchMode("register"),
+										className: `py-2 px-3 rounded-lg text-xs font-bold inline-flex items-center justify-center gap-1.5 transition cursor-pointer ${mode === "register" ? "bg-emerald-600 text-white shadow" : "text-slate-400 hover:text-white"}`,
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(UserPlus, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Criar Cadastro" })]
 									})]
 								}),
-								authError && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "space-y-1 text-center",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
+										className: "text-xl font-extrabold text-white",
+										children: mode === "login" ? "Acesse sua conta" : "Criar cadastro simples"
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+										className: "text-xs text-slate-400",
+										children: mode === "login" ? "Entre com 1 clique via Google ou use seu e-mail e senha." : "Preencha seus principais dados para escolher o plano e liberar os 7 dias grátis."
+									})]
+								}),
+								displayedError && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 									role: "alert",
 									className: "flex items-start gap-2.5 p-3 rounded-xl bg-rose-950/60 border border-rose-500/40 text-xs text-rose-200",
-									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CircleAlert, { className: "w-4 h-4 text-rose-400 shrink-0 mt-0.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: authError })]
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CircleAlert, { className: "w-4 h-4 text-rose-400 shrink-0 mt-0.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: displayedError })]
 								}),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-									type: "button",
-									onClick: handleGoogleLogin,
-									disabled: isSigningIn,
-									className: "w-full py-3.5 px-5 rounded-xl bg-white hover:bg-slate-100 disabled:opacity-70 text-slate-900 font-bold text-sm flex items-center justify-center gap-3 shadow-lg transition cursor-pointer",
-									children: [isSigningIn ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(LoaderCircle, { className: "w-5 h-5 animate-spin text-indigo-600" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("svg", {
-										className: "w-5 h-5 shrink-0",
-										viewBox: "0 0 24 24",
-										"aria-hidden": "true",
-										children: [
-											/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
-												fill: "#4285F4",
-												d: "M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"
-											}),
-											/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
-												fill: "#34A853",
-												d: "M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z"
-											}),
-											/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
-												fill: "#FBBC05",
-												d: "M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z"
-											}),
-											/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
-												fill: "#EA4335",
-												d: "M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"
-											})
-										]
-									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: isSigningIn ? "Conectando com Google..." : "Entrar com Google" })]
+								resetSentMessage && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									role: "status",
+									className: "flex items-start gap-2.5 p-3 rounded-xl bg-emerald-950/60 border border-emerald-500/40 text-xs text-emerald-200",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CircleCheck, { className: "w-4 h-4 text-emerald-400 shrink-0 mt-0.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: resetSentMessage })]
 								}),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-									className: "pt-4 border-t border-slate-800 space-y-3 text-center",
-									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+								mode === "login" ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "space-y-4",
+									children: [
+										/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+											type: "button",
+											onClick: handleGoogleLogin,
+											disabled: isSigningIn,
+											className: "w-full py-3 px-5 rounded-xl bg-white hover:bg-slate-100 disabled:opacity-70 text-slate-900 font-bold text-sm flex items-center justify-center gap-3 shadow-lg transition cursor-pointer",
+											children: [isSigningIn ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(LoaderCircle, { className: "w-5 h-5 animate-spin text-indigo-600" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("svg", {
+												className: "w-5 h-5 shrink-0",
+												viewBox: "0 0 24 24",
+												"aria-hidden": "true",
+												children: [
+													/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+														fill: "#4285F4",
+														d: "M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"
+													}),
+													/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+														fill: "#34A853",
+														d: "M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z"
+													}),
+													/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+														fill: "#FBBC05",
+														d: "M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z"
+													}),
+													/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+														fill: "#EA4335",
+														d: "M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"
+													})
+												]
+											}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: isSigningIn ? "Conectando..." : "Entrar com Google" })]
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											className: "flex items-center gap-3 text-[11px] text-slate-500",
+											children: [
+												/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "h-px flex-1 bg-slate-800" }),
+												/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "ou entre com e-mail e senha" }),
+												/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "h-px flex-1 bg-slate-800" })
+											]
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("form", {
+											onSubmit: handleEmailLoginSubmit,
+											className: "space-y-3",
+											children: [
+												/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
+													htmlFor: "login-email",
+													className: "block text-[11px] font-semibold text-slate-300 mb-1",
+													children: "E-mail"
+												}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+													className: "relative",
+													children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Mail, { className: "w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+														id: "login-email",
+														type: "email",
+														autoComplete: "email",
+														value: email,
+														onChange: (e) => setEmail(e.target.value),
+														placeholder: "voce@exemplo.com",
+														className: "w-full pl-9 pr-3 py-2.5 rounded-xl bg-slate-950 border border-slate-800 focus:border-indigo-500 focus:outline-none text-sm text-white placeholder:text-slate-500",
+														required: true
+													})]
+												})] }),
+												/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+													className: "flex items-center justify-between mb-1",
+													children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
+														htmlFor: "login-password",
+														className: "text-[11px] font-semibold text-slate-300",
+														children: "Senha"
+													}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+														type: "button",
+														onClick: handleForgotPassword,
+														disabled: isSigningIn,
+														className: "text-[11px] text-indigo-400 hover:text-indigo-300 underline cursor-pointer",
+														children: "Esqueci minha senha"
+													})]
+												}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+													className: "relative",
+													children: [
+														/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Lock, { className: "w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" }),
+														/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+															id: "login-password",
+															type: showPassword ? "text" : "password",
+															autoComplete: "current-password",
+															value: password,
+															onChange: (e) => setPassword(e.target.value),
+															placeholder: "Sua senha",
+															className: "w-full pl-9 pr-10 py-2.5 rounded-xl bg-slate-950 border border-slate-800 focus:border-indigo-500 focus:outline-none text-sm text-white placeholder:text-slate-500",
+															required: true
+														}),
+														/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+															type: "button",
+															onClick: () => setShowPassword((prev) => !prev),
+															"aria-label": showPassword ? "Ocultar senha" : "Mostrar senha",
+															className: "absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white cursor-pointer",
+															children: showPassword ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(EyeOff, { className: "w-4 h-4" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Eye, { className: "w-4 h-4" })
+														})
+													]
+												})] }),
+												/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+													type: "submit",
+													disabled: isSigningIn,
+													className: "w-full py-3 px-5 rounded-xl bg-indigo-600 hover:bg-indigo-500 disabled:opacity-70 text-white font-bold text-sm flex items-center justify-center gap-2 shadow-lg transition cursor-pointer",
+													children: [isSigningIn ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(LoaderCircle, { className: "w-4 h-4 animate-spin" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(LogIn, { className: "w-4 h-4" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: isSigningIn ? "Entrando..." : "Entrar com E-mail" })]
+												})
+											]
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+											className: "text-center text-xs text-slate-400",
+											children: [
+												"Ainda não tem conta?",
+												" ",
+												/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+													type: "button",
+													onClick: () => switchMode("register"),
+													className: "font-bold text-emerald-400 hover:text-emerald-300 underline cursor-pointer",
+													children: "Criar cadastro simples"
+												})
+											]
+										})
+									]
+								}) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "space-y-4",
+									children: [
+										/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("form", {
+											onSubmit: handleSimpleRegisterSubmit,
+											className: "space-y-3",
+											children: [
+												/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
+													htmlFor: "reg-name",
+													className: "block text-[11px] font-semibold text-slate-300 mb-1",
+													children: "Nome completo *"
+												}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+													className: "relative",
+													children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(User$1, { className: "w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+														id: "reg-name",
+														type: "text",
+														autoComplete: "name",
+														value: fullName,
+														onChange: (e) => setFullName(e.target.value),
+														placeholder: "Seu nome e sobrenome",
+														maxLength: 120,
+														className: "w-full pl-9 pr-3 py-2.5 rounded-xl bg-slate-950 border border-slate-800 focus:border-emerald-500 focus:outline-none text-sm text-white placeholder:text-slate-500",
+														required: true
+													})]
+												})] }),
+												/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
+													htmlFor: "reg-email",
+													className: "block text-[11px] font-semibold text-slate-300 mb-1",
+													children: "E-mail *"
+												}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+													className: "relative",
+													children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Mail, { className: "w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+														id: "reg-email",
+														type: "email",
+														autoComplete: "email",
+														value: email,
+														onChange: (e) => setEmail(e.target.value),
+														placeholder: "seu@email.com",
+														className: "w-full pl-9 pr-3 py-2.5 rounded-xl bg-slate-950 border border-slate-800 focus:border-emerald-500 focus:outline-none text-sm text-white placeholder:text-slate-500",
+														required: true
+													})]
+												})] }),
+												/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", {
+													htmlFor: "reg-phone",
+													className: "block text-[11px] font-semibold text-slate-300 mb-1",
+													children: ["WhatsApp / Telefone ", /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+														className: "text-slate-500 font-normal",
+														children: "(opcional)"
+													})]
+												}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+													className: "relative",
+													children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Phone, { className: "w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+														id: "reg-phone",
+														type: "tel",
+														autoComplete: "tel",
+														value: phone,
+														onChange: (e) => setPhone(formatBrPhoneInput(e.target.value)),
+														placeholder: "(11) 99999-9999",
+														maxLength: 16,
+														className: "w-full pl-9 pr-3 py-2.5 rounded-xl bg-slate-950 border border-slate-800 focus:border-emerald-500 focus:outline-none text-sm text-white placeholder:text-slate-500"
+													})]
+												})] }),
+												/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+													className: "block text-[11px] font-semibold text-slate-300 mb-1.5",
+													children: "Seu nível atual de inglês"
+												}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+													className: "grid grid-cols-3 gap-1.5",
+													children: LEVEL_OPTIONS.map((opt) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+														type: "button",
+														onClick: () => setUserLevel(opt.id),
+														className: `px-2 py-2 rounded-xl border text-left transition cursor-pointer ${userLevel === opt.id ? "bg-indigo-600/25 border-indigo-500 text-white" : "bg-slate-950 border-slate-800 text-slate-400 hover:text-slate-200"}`,
+														children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+															className: "text-[11px] font-bold leading-tight",
+															children: opt.label
+														}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+															className: "text-[10px] text-slate-400 leading-tight mt-0.5",
+															children: opt.hint
+														})]
+													}, opt.id))
+												})] }),
+												/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+													className: "grid grid-cols-1 sm:grid-cols-2 gap-2.5",
+													children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
+														htmlFor: "reg-password",
+														className: "block text-[11px] font-semibold text-slate-300 mb-1",
+														children: "Senha (mín. 6) *"
+													}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+														className: "relative",
+														children: [
+															/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Lock, { className: "w-3.5 h-3.5 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" }),
+															/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+																id: "reg-password",
+																type: showPassword ? "text" : "password",
+																autoComplete: "new-password",
+																value: password,
+																onChange: (e) => setPassword(e.target.value),
+																placeholder: "••••••",
+																minLength: 6,
+																className: "w-full pl-8 pr-8 py-2.5 rounded-xl bg-slate-950 border border-slate-800 focus:border-emerald-500 focus:outline-none text-sm text-white placeholder:text-slate-500",
+																required: true
+															}),
+															/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+																type: "button",
+																onClick: () => setShowPassword((prev) => !prev),
+																"aria-label": showPassword ? "Ocultar senha" : "Mostrar senha",
+																className: "absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white cursor-pointer",
+																children: showPassword ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(EyeOff, { className: "w-3.5 h-3.5" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Eye, { className: "w-3.5 h-3.5" })
+															})
+														]
+													})] }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
+														htmlFor: "reg-confirm",
+														className: "block text-[11px] font-semibold text-slate-300 mb-1",
+														children: "Confirmar senha *"
+													}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+														className: "relative",
+														children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Lock, { className: "w-3.5 h-3.5 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+															id: "reg-confirm",
+															type: showPassword ? "text" : "password",
+															autoComplete: "new-password",
+															value: confirmPassword,
+															onChange: (e) => setConfirmPassword(e.target.value),
+															placeholder: "••••••",
+															minLength: 6,
+															className: "w-full pl-8 pr-3 py-2.5 rounded-xl bg-slate-950 border border-slate-800 focus:border-emerald-500 focus:outline-none text-sm text-white placeholder:text-slate-500",
+															required: true
+														})]
+													})] })]
+												}),
+												/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+													type: "submit",
+													disabled: isSigningIn,
+													className: "w-full py-3 px-5 rounded-xl bg-emerald-600 hover:bg-emerald-500 disabled:opacity-70 text-white font-bold text-sm flex items-center justify-center gap-2 shadow-lg transition cursor-pointer",
+													children: [isSigningIn ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(LoaderCircle, { className: "w-4 h-4 animate-spin" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(UserPlus, { className: "w-4 h-4" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: isSigningIn ? "Criando cadastro..." : "Criar Cadastro e Escolher Plano" })]
+												})
+											]
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											className: "flex items-center gap-3 text-[11px] text-slate-500",
+											children: [
+												/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "h-px flex-1 bg-slate-800" }),
+												/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "ou cadastre em 1 clique" }),
+												/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "h-px flex-1 bg-slate-800" })
+											]
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+											type: "button",
+											onClick: handleGoogleLogin,
+											disabled: isSigningIn,
+											className: "w-full py-2.5 px-4 rounded-xl bg-white hover:bg-slate-100 disabled:opacity-70 text-slate-900 font-bold text-xs flex items-center justify-center gap-2.5 shadow transition cursor-pointer",
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("svg", {
+												className: "w-4 h-4 shrink-0",
+												viewBox: "0 0 24 24",
+												"aria-hidden": "true",
+												children: [
+													/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+														fill: "#4285F4",
+														d: "M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"
+													}),
+													/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+														fill: "#34A853",
+														d: "M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z"
+													}),
+													/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+														fill: "#FBBC05",
+														d: "M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z"
+													}),
+													/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+														fill: "#EA4335",
+														d: "M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"
+													})
+												]
+											}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Continuar com Google" })]
+										})
+									]
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+									className: "pt-3 border-t border-slate-800 space-y-2.5 text-center",
+									children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 										type: "button",
 										onClick: onViewLanding,
 										className: "w-full py-2.5 px-4 rounded-xl bg-slate-950/70 hover:bg-slate-800 border border-slate-800 text-xs font-semibold text-slate-200 hover:text-white inline-flex items-center justify-center gap-2 transition cursor-pointer",
 										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Conhecer metodologia e planos (7 dias grátis)" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ArrowRight, { className: "w-3.5 h-3.5" })]
-									}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("a", {
-										href: GOOGLE_PLAY_STORE_URL,
-										target: "_blank",
-										rel: "noopener noreferrer",
-										className: "w-full py-2.5 px-4 rounded-xl bg-emerald-600/15 hover:bg-emerald-600/25 border border-emerald-500/30 text-xs font-bold text-emerald-300 hover:text-emerald-200 inline-flex items-center justify-center gap-2 transition",
-										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Smartphone, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Baixar app no Google Play" })]
-									})]
+									})
 								}),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
 									className: "text-[11px] text-slate-400 text-center leading-relaxed",
@@ -100126,7 +100923,7 @@ var HelpCenterModal = ({ isOpen, onClose, onOpenLegal, onOpenApp }) => {
 								children: "Central de Ajuda & FAQ"
 							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 								className: "text-xs text-slate-400 truncate",
-								children: "Respostas rápidas sobre metodologia, 148 louvores, Mercado Pago, Cookies e Google Play"
+								children: "Respostas rápidas sobre metodologia, 148 louvores, Mercado Pago, Cookies e acesso no celular"
 							})]
 						})]
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
@@ -100145,7 +100942,7 @@ var HelpCenterModal = ({ isOpen, onClose, onOpenLegal, onOpenApp }) => {
 							type: "search",
 							value: searchQuery,
 							onChange: (e) => setSearchQuery(e.target.value),
-							placeholder: "Buscar dúvida (ex: Maverick City, 7 dias grátis, microfone, Mercado Pago, Play Store...)",
+							placeholder: "Buscar dúvida (ex: Maverick City, 7 dias grátis, microfone, Mercado Pago, instalar no celular...)",
 							className: "w-full bg-slate-900 border border-slate-700 rounded-xl pl-10 pr-4 py-2.5 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500"
 						})]
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
@@ -100630,7 +101427,7 @@ var INITIAL_ACHIEVEMENTS = [
 * SPDX-License-Identifier: Apache-2.0
 */
 function AppContent() {
-	const { user, authReady, signOutUser } = useFirebase();
+	const { user, authReady, signOutUser, consumePendingRegistration } = useFirebase();
 	const isCreatorAdmin = Boolean(user?.email && user.email.toLowerCase() === "jonasribeiro.datascience@gmail.com".toLowerCase() && user.emailVerified);
 	const [surfaceMode, setSurfaceMode] = (0, import_react.useState)(() => {
 		if (typeof window === "undefined") return "app";
@@ -100899,9 +101696,13 @@ function AppContent() {
 		let unsubscribeWorkspace = null;
 		const initCloud = async () => {
 			try {
+				const pendingReg = consumePendingRegistration(user.uid);
+				const initialLevel = pendingReg?.userLevel || userLevel;
+				const initialDisplayName = pendingReg?.displayName || user.displayName || "Aluno Purpose Talk";
 				const merged = await bootstrapUserInFirestore(user, {
-					displayName: user.displayName || "Aluno Purpose Talk",
-					userLevel,
+					displayName: initialDisplayName,
+					phone: pendingReg?.phone,
+					userLevel: initialLevel,
 					focus,
 					xp,
 					streak,

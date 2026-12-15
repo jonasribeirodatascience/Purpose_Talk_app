@@ -95,6 +95,7 @@ export interface CloudUserProgress {
   speechRate: number;
   theme?: ThemeMode;
   displayName?: string;
+  phone?: string;
 }
 
 export function toSafeDocId(raw: string, prefix = 'item'): string {
@@ -192,9 +193,12 @@ export async function bootstrapUserInFirestore(
   let resolvedState: CloudUserProgress = { ...localState };
 
   if (!userSnap.exists()) {
+    const resolvedDisplayName = (localState.displayName || user.displayName || 'Aluno Purpose Talk')
+      .trim()
+      .slice(0, 120);
     const initialPayload = {
       uid,
-      displayName: (user.displayName || 'Aluno Purpose Talk').trim().slice(0, 120),
+      displayName: resolvedDisplayName,
       userLevel: sanitizeLevel(localState.userLevel),
       focus: sanitizeFocus(localState.focus),
       xp: clampInt(localState.xp, 0, 50000),
@@ -221,6 +225,9 @@ export async function bootstrapUserInFirestore(
     };
     if (user.photoURL && user.photoURL.startsWith('https://')) {
       privatePayload.photoURL = user.photoURL.slice(0, 500);
+    }
+    if (localState.phone && localState.phone.trim()) {
+      privatePayload.phone = localState.phone.trim().slice(0, 24);
     }
 
     try {
@@ -308,6 +315,9 @@ export async function bootstrapUserInFirestore(
         if (user.photoURL && user.photoURL.startsWith('https://')) {
           privatePayload.photoURL = user.photoURL.slice(0, 500);
         }
+        if (localState.phone && localState.phone.trim()) {
+          privatePayload.phone = localState.phone.trim().slice(0, 24);
+        }
         await setDoc(privateRef, privatePayload);
       } else {
         const updatePrivate: Record<string, unknown> = {
@@ -316,6 +326,9 @@ export async function bootstrapUserInFirestore(
         };
         if (user.photoURL && user.photoURL.startsWith('https://')) {
           updatePrivate.photoURL = user.photoURL.slice(0, 500);
+        }
+        if (localState.phone && localState.phone.trim()) {
+          updatePrivate.phone = localState.phone.trim().slice(0, 24);
         }
         await updateDoc(privateRef, updatePrivate);
       }

@@ -2,9 +2,6 @@
   RewriteEngine On
   RewriteBase /
 
-  # Preserve .well-known/assetlinks.json for Google Play TWA verification
-  RewriteRule ^\.well-known/ - [L]
-
   # Serve existing compiled assets and files directly
   RewriteCond %{REQUEST_FILENAME} -f [OR]
   RewriteCond %{REQUEST_FILENAME} -d

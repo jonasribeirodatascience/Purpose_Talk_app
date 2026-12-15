@@ -4,7 +4,7 @@ export type HelpCategoryId =
   | 'louvores_ia'
   | 'planos_mercadopago'
   | 'cookies_lgpd'
-  | 'pwa_playstore';
+  | 'celular_pwa';
 
 export interface HelpFaqItem {
   id: string;
@@ -20,7 +20,7 @@ export const HELP_CATEGORIES: Array<{ id: HelpCategoryId; label: string }> = [
   { id: 'louvores_ia', label: 'Louvores & Pronúncia' },
   { id: 'planos_mercadopago', label: 'Planos & Mercado Pago' },
   { id: 'cookies_lgpd', label: 'Cookies & LGPD' },
-  { id: 'pwa_playstore', label: 'Celular & Google Play' },
+  { id: 'celular_pwa', label: 'Celular & App Web' },
 ];
 
 export const HELP_FAQ_ITEMS: HelpFaqItem[] = [
@@ -114,7 +114,7 @@ export const HELP_FAQ_ITEMS: HelpFaqItem[] = [
   },
   {
     id: 'faq-push-streak',
-    category: 'pwa_playstore',
+    category: 'celular_pwa',
     question: 'Como ativar lembretes diários para não perder minha ofensiva (streak)?',
     answer:
       'Em Configurações > Progresso & Lembretes Diários, abra "Lembretes Push", escolha seu horário preferido e conceda permissão de notificação ao navegador usando Firebase Cloud Messaging. Se chegar no horário escolhido e você ainda não tiver praticado naquele dia, o app enviará um lembrete gentil.',
@@ -122,18 +122,10 @@ export const HELP_FAQ_ITEMS: HelpFaqItem[] = [
   },
   {
     id: 'faq-instalar-pwa',
-    category: 'pwa_playstore',
-    question: 'Posso instalar o Purpose Talk no celular como aplicativo antes mesmo da loja?',
+    category: 'celular_pwa',
+    question: 'Posso instalar o Purpose Talk na tela inicial do celular como aplicativo?',
     answer:
-      'Sim! O Purpose Talk é um Progressive Web App (PWA) completo. No Android/Chrome, clique em "Instalar App" no topo da página ou no menu do navegador ("Adicionar à tela inicial"). No iPhone (Safari), toque em Compartilhar e depois em "Adicionar à Tela de Início". Ele abre em tela cheia e funciona mesmo offline para revisão.',
-    tags: ['instalar', 'pwa', 'android', 'iphone', 'ios', 'offline'],
-  },
-  {
-    id: 'faq-google-play-twa',
-    category: 'pwa_playstore',
-    question: 'O aplicativo está preparado para publicação na Google Play Store?',
-    answer:
-      'Sim. O projeto já inclui Web App Manifest completo, ícones PNG (192x192, 512x512, maskable e Apple Touch), Service Worker offline, Política de Privacidade/Cookies exigida pelo Google Play e o arquivo .well-known/assetlinks.json para empacotamento em Trusted Web Activity (TWA) via PWABuilder ou Bubblewrap.',
-    tags: ['google play', 'play store', 'twa', 'aab', 'pwabuilder', 'assetlinks'],
+      'Sim! O Purpose Talk funciona direto no navegador e pode ser instalado como aplicativo (PWA) sem precisar de loja. No Android/Chrome, clique em "Instalar no Dispositivo" em Configurações ou no menu do navegador ("Adicionar à tela inicial"). No iPhone (Safari), toque em Compartilhar e depois em "Adicionar à Tela de Início". Ele abre em tela cheia e funciona mesmo offline para revisão.',
+    tags: ['instalar', 'pwa', 'android', 'iphone', 'ios', 'offline', 'celular'],
   },
 ];

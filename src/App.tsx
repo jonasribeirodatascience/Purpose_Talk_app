@@ -62,7 +62,7 @@ import {
 } from './services/fcmNotifications';
 
 function AppContent() {
-  const { user, authReady, signOutUser } = useFirebase();
+  const { user, authReady, signOutUser, consumePendingRegistration } = useFirebase();
   const isCreatorAdmin = Boolean(
     user?.email && user.email.toLowerCase() === CREATOR_ADMIN_EMAIL.toLowerCase() && user.emailVerified
   );
@@ -442,11 +442,16 @@ function AppContent() {
 
     const initCloud = async () => {
       try {
+        const pendingReg = consumePendingRegistration(user.uid);
+        const initialLevel = pendingReg?.userLevel || userLevel;
+        const initialDisplayName = pendingReg?.displayName || user.displayName || 'Aluno Purpose Talk';
+
         const merged = await bootstrapUserInFirestore(
           user,
           {
-            displayName: user.displayName || 'Aluno Purpose Talk',
-            userLevel,
+            displayName: initialDisplayName,
+            phone: pendingReg?.phone,
+            userLevel: initialLevel,
             focus,
             xp,
             streak,

@@ -11,8 +11,6 @@ import {
   Moon,
   Check,
   Cookie,
-  Smartphone,
-  ExternalLink,
 } from 'lucide-react';
 import heroStudioImage from '../assets/images/hero_landing_worship_tech_1794927449132.jpg';
 import { SUBSCRIPTION_PLANS } from '../data/subscriptionPlans';
@@ -21,7 +19,6 @@ import { AppTabId } from './Header';
 import { LegalTabId } from './LegalLgpdModal';
 import { ThemeMode } from '../types';
 import { PWAInstallButton } from './PWAInstallButton';
-import { GOOGLE_PLAY_STORE_URL } from '../config/appDistribution';
 
 interface MarketingLandingPageProps {
   theme: ThemeMode;
@@ -133,16 +130,6 @@ export const MarketingLandingPage: React.FC<MarketingLandingPageProps> = ({
               )}
             </button>
 
-            <a
-              href={GOOGLE_PLAY_STORE_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-800 text-xs font-semibold text-emerald-300 hover:text-emerald-200 transition whitespace-nowrap shrink-0"
-            >
-              <Smartphone className="w-3.5 h-3.5 shrink-0" />
-              <span>Google Play</span>
-            </a>
-
             <button
               type="button"
               onClick={() => onEnterApp('worship')}
@@ -184,17 +171,6 @@ export const MarketingLandingPage: React.FC<MarketingLandingPageProps> = ({
                   <span>Começar Agora no App</span>
                   <ArrowRight className="w-4 h-4" />
                 </button>
-
-                <a
-                  href={GOOGLE_PLAY_STORE_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="px-5 py-3.5 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/30 border border-emerald-500/40 text-emerald-200 hover:text-white text-sm font-bold inline-flex items-center gap-2 transition whitespace-nowrap shrink-0"
-                >
-                  <Smartphone className="w-4 h-4 text-emerald-400 shrink-0" />
-                  <span>Baixar no Google Play</span>
-                  <ExternalLink className="w-3.5 h-3.5 shrink-0" />
-                </a>
 
                 <a
                   href="#planos"
@@ -541,16 +517,6 @@ export const MarketingLandingPage: React.FC<MarketingLandingPageProps> = ({
               </div>
 
               <div className="flex items-center flex-wrap gap-3 shrink-0">
-                <a
-                  href={GOOGLE_PLAY_STORE_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-bold inline-flex items-center gap-2 transition whitespace-nowrap shrink-0"
-                >
-                  <Smartphone className="w-4 h-4 shrink-0" />
-                  <span>Baixar no Google Play</span>
-                  <ExternalLink className="w-3.5 h-3.5 shrink-0" />
-                </a>
                 <PWAInstallButton variant="card" label="Instalar no Navegador" />
                 <button
                   type="button"
@@ -580,15 +546,6 @@ export const MarketingLandingPage: React.FC<MarketingLandingPageProps> = ({
           </div>
 
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
-            <a
-              href={GOOGLE_PLAY_STORE_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-white text-emerald-400 transition inline-flex items-center gap-1 whitespace-nowrap font-semibold"
-            >
-              <Smartphone className="w-3.5 h-3.5" />
-              <span>Google Play Store</span>
-            </a>
             <button
               type="button"
               onClick={() => onEnterApp('worship')}

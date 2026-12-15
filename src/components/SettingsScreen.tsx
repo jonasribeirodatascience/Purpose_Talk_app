@@ -26,8 +26,6 @@ import {
   Globe,
   Ban,
   AlertTriangle,
-  Smartphone,
-  ExternalLink,
 } from 'lucide-react';
 import {
   DailyActivityRecord,
@@ -45,7 +43,6 @@ import { SubscriptionPlansModal } from './SubscriptionPlansModal';
 import { PushNotificationsModal } from './PushNotificationsModal';
 import { PWAInstallButton } from './PWAInstallButton';
 import { CREATOR_ADMIN_EMAIL, formatBrlFromCents } from '../data/subscriptionPlans';
-import { GOOGLE_PLAY_STORE_URL } from '../config/appDistribution';
 import { useFirebase } from '../context/FirebaseContext';
 import { updateSubscriptionInCloud } from '../services/firestoreSync';
 import { tts } from '../utils/speech';
@@ -149,8 +146,18 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
     message: string;
   } | null>(null);
 
-  const { user, authReady, isSigningIn, authError, clearAuthError, signInWithGoogle, signOutUser } =
-    useFirebase();
+  const [verificationSent, setVerificationSent] = useState(false);
+
+  const {
+    user,
+    authReady,
+    isSigningIn,
+    authError,
+    clearAuthError,
+    signInWithGoogle,
+    resendVerificationEmail,
+    signOutUser,
+  } = useFirebase();
 
   const handleCancelViaMercadoPago = async () => {
     if (!subscription) return;
@@ -691,9 +698,21 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
                             <div className="text-xs font-bold text-white">
                               {user.displayName || user.email}
                             </div>
-                            <div className="text-[11px] text-emerald-400 flex items-center gap-1 mt-0.5">
+                            <div className="text-[11px] text-emerald-400 flex items-center gap-1 mt-0.5 flex-wrap">
                               <Cloud className="w-3.5 h-3.5" />
                               <span>Sincronização na nuvem ativa ({user.email})</span>
+                              {!user.emailVerified && (
+                                <button
+                                  type="button"
+                                  onClick={async () => {
+                                    const sent = await resendVerificationEmail();
+                                    if (sent) setVerificationSent(true);
+                                  }}
+                                  className="ml-1 text-[11px] text-amber-300 hover:text-amber-200 underline cursor-pointer"
+                                >
+                                  {verificationSent ? 'Link reenviado!' : 'Verificar e-mail'}
+                                </button>
+                              )}
                             </div>
                           </div>
                         </div>
@@ -1003,20 +1022,10 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
 
                 <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-800/80">
                   <div className="text-xs text-slate-400">
-                    Baixe o Purpose Talk no seu celular pela loja oficial ou instale direto pelo navegador:
+                    Instale o Purpose Talk na tela inicial do seu celular ou computador direto pelo navegador:
                   </div>
                   <div className="flex flex-wrap items-center gap-2.5">
-                    <a
-                      href={GOOGLE_PLAY_STORE_URL}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold inline-flex items-center gap-2 transition whitespace-nowrap shrink-0"
-                    >
-                      <Smartphone className="w-4 h-4 shrink-0" />
-                      <span>Baixar no Google Play</span>
-                      <ExternalLink className="w-3.5 h-3.5 shrink-0" />
-                    </a>
-                    <PWAInstallButton variant="card" label="Instalar via Navegador (PWA)" />
+                    <PWAInstallButton variant="card" label="Instalar no Dispositivo (PWA)" />
                   </div>
                 </div>
 

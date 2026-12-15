@@ -556,6 +556,10 @@
     right: 0;
   }
 
+  .right-2\.5 {
+    right: calc(var(--spacing) * 2.5);
+  }
+
   .right-3 {
     right: calc(var(--spacing) * 3);
   }
@@ -914,6 +918,10 @@
 
   .h-full {
     height: 100%;
+  }
+
+  .h-px {
+    height: 1px;
   }
 
   .max-h-56 {
@@ -2677,6 +2685,16 @@
     }
   }
 
+  .bg-indigo-600\/25 {
+    background-color: #4f39f640;
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .bg-indigo-600\/25 {
+      background-color: color-mix(in oklab, var(--color-indigo-600) 25%, transparent);
+    }
+  }
+
   .bg-indigo-600\/30 {
     background-color: #4f39f64d;
   }
@@ -4086,6 +4104,14 @@
     padding-right: calc(var(--spacing) * 4);
   }
 
+  .pr-8 {
+    padding-right: calc(var(--spacing) * 8);
+  }
+
+  .pr-10 {
+    padding-right: calc(var(--spacing) * 10);
+  }
+
   .pb-0\.5 {
     padding-bottom: calc(var(--spacing) * .5);
   }
@@ -4140,6 +4166,10 @@
 
   .pl-4 {
     padding-left: calc(var(--spacing) * 4);
+  }
+
+  .pl-8 {
+    padding-left: calc(var(--spacing) * 8);
   }
 
   .pl-9 {
@@ -5185,6 +5215,10 @@
     color: var(--color-white);
   }
 
+  .placeholder\:text-slate-500::placeholder {
+    color: var(--color-slate-500);
+  }
+
   @media (hover: hover) {
     .hover\:scale-\[1\.02\]:hover {
       scale: 1.02;
@@ -5542,6 +5576,10 @@
     .hover\:to-teal-500:hover {
       --tw-gradient-to: var(--color-teal-500);
       --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
+    }
+
+    .hover\:text-amber-200:hover {
+      color: var(--color-amber-200);
     }
 
     .hover\:text-amber-300:hover {

@@ -63,35 +63,6 @@ function resolvePublicOrigin(req: Request): string {
   return `${proto}://${host}`.replace(/\/$/, '');
 }
 
-// Serve /.well-known/assetlinks.json dynamically from env vars if provided (Google Play App Signing SHA-256)
-app.get('/.well-known/assetlinks.json', (req, res, next) => {
-  const rawFingerprints = (process.env.ANDROID_SHA256_FINGERPRINTS || '')
-    .split(',')
-    .map((s) => s.trim())
-    .filter(Boolean);
-
-  if (rawFingerprints.length > 0) {
-    const packageName =
-      process.env.ANDROID_PACKAGE_NAME?.trim() ||
-      process.env.VITE_ANDROID_PACKAGE_NAME?.trim() ||
-      'app.purposetalk.twa';
-
-    return res.json([
-      {
-        relation: ['delegate_permission/common.handle_all_urls'],
-        target: {
-          namespace: 'android_app',
-          package_name: packageName,
-          sha256_cert_fingerprints: rawFingerprints,
-        },
-      },
-    ]);
-  }
-  return next();
-});
-
-// Explicitly expose .well-known for Google Play TWA Digital Asset Links without exposing other dotfiles
-app.use('/.well-known', express.static(path.join(distPath, '.well-known')));
 app.use(express.static(distPath, { index: false }));
 
 // Fallback to index.html for SPA with dynamic canonical/OpenGraph URL resolution

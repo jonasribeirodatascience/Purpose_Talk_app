@@ -68,7 +68,7 @@ export const HelpCenterModal: React.FC<HelpCenterModalProps> = ({
                 Central de Ajuda & FAQ
               </h2>
               <p className="text-xs text-slate-400 truncate">
-                Respostas rápidas sobre metodologia, 148 louvores, Mercado Pago, Cookies e Google Play
+                Respostas rápidas sobre metodologia, 148 louvores, Mercado Pago, Cookies e acesso no celular
               </p>
             </div>
           </div>
@@ -91,7 +91,7 @@ export const HelpCenterModal: React.FC<HelpCenterModalProps> = ({
               type="search"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Buscar dúvida (ex: Maverick City, 7 dias grátis, microfone, Mercado Pago, Play Store...)"
+              placeholder="Buscar dúvida (ex: Maverick City, 7 dias grátis, microfone, Mercado Pago, instalar no celular...)"
               className="w-full bg-slate-900 border border-slate-700 rounded-xl pl-10 pr-4 py-2.5 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500"
             />
           </div>
